@@ -1,0 +1,46 @@
+<Window x:Class="ConsolePlus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ConsolePlus"
+        Title="ConsolePlus" Height="720" Width="1080"
+        Icon="pack://application:,,,/Assets/icon.png"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Top action bar (スキャン / 表示数 / 表示形式 / 拡張枠) -->
+        <ToolBar DockPanel.Dock="Top" ToolTipService.ShowDuration="60000">
+            <Button Content="スキャン" Padding="10,2" Click="Scan_Click" ToolTip="接続可能なCOMポートを再スキャン"/>
+            <Separator/>
+            <TextBlock Text="表示数" Margin="8,0,4,0" VerticalAlignment="Center" ToolTip="表示するモジュール数"/>
+            <ComboBox x:Name="DisplayCountBox" Width="70" SelectionChanged="DisplayCountBox_SelectionChanged" ToolTip="1〜6から選択">
+                <ComboBoxItem Content="1"/>
+                <ComboBoxItem Content="2"/>
+                <ComboBoxItem Content="3"/>
+                <ComboBoxItem Content="4"/>
+                <ComboBoxItem Content="5"/>
+                <ComboBoxItem Content="6"/>
+            </ComboBox>
+            <Separator/>
+            <TextBlock Text="表示形式" Margin="8,0,4,0" VerticalAlignment="Center" ToolTip="グリッドの行×列"/>
+            <ComboBox x:Name="LayoutBox" Width="140" SelectionChanged="LayoutBox_SelectionChanged" ToolTip="1×1 〜 3×2 から選択">
+                <ComboBoxItem Content="1×1" Tag="1x1"/>
+                <ComboBoxItem Content="2×1" Tag="2x1"/>
+                <ComboBoxItem Content="1×2" Tag="1x2"/>
+                <ComboBoxItem Content="2×2" Tag="2x2"/>
+                <ComboBoxItem Content="1×3" Tag="1x3"/>
+                <ComboBoxItem Content="2×3" Tag="2x3"/>
+                <ComboBoxItem Content="3×1" Tag="3x1"/>
+                <ComboBoxItem Content="3×2" Tag="3x2"/>
+            </ComboBox>
+            <Separator/>
+            <TextBlock Text="拡張枠" Margin="8,0,4,0" VerticalAlignment="Center" ToolTip="将来機能のプレースホルダ"/>
+            <TextBlock Text="(placeholder)" Foreground="Gray" VerticalAlignment="Center" ToolTip="未使用"/>
+        </ToolBar>
+
+        <!-- Modules grid -->
+        <Grid Margin="6">
+            <UniformGrid x:Name="ModuleGrid" Rows="1" Columns="1" Margin="0">
+                <!-- ModuleViews inserted at runtime -->
+            </UniformGrid>
+        </Grid>
+    </DockPanel>
+</Window>

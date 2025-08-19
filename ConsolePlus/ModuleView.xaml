@@ -1,0 +1,57 @@
+<UserControl x:Class="ConsolePlus.ModuleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="400"
+             ToolTipService.ShowDuration="60000">
+    <Border BorderBrush="#ccc" BorderThickness="1" CornerRadius="4">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top bar -->
+            <DockPanel Grid.Row="0" Margin="6" LastChildFill="False">
+                <TextBox x:Name="NameBox" Width="120" Margin="0,0,6,0" ToolTip="モジュールの名称（任意）"/>
+                <ComboBox x:Name="PortBox" Width="90" Margin="0,0,6,0" ToolTip="接続するCOMポートを選択"/>
+                <ComboBox x:Name="BaudBox" Width="90" Margin="0,0,6,0" ToolTip="ビットレート（例: 115200）"/>
+                <ComboBox x:Name="DataBitsBox" Width="80" Margin="0,0,6,0" ToolTip="データビット（7/8）"/>
+                <ComboBox x:Name="ParityBox" Width="90" Margin="0,0,6,0" ToolTip="パリティ（None/Even/Oddなど）"/>
+                <ComboBox x:Name="StopBitsBox" Width="90" Margin="0,0,6,0" ToolTip="ストップビット（One/Twoなど）"/>
+
+                <StackPanel Orientation="Horizontal" Margin="6,0,0,0" ToolTip="表示/送信のモードを選択">
+                    <RadioButton x:Name="AsciiRadio" Content="ASCII" GroupName="Enc" Margin="0,0,6,0" ToolTip="ASCIIモード"/>
+                    <RadioButton x:Name="Utf8Radio" Content="UTF-8" GroupName="Enc" Margin="0,0,6,0" ToolTip="UTF-8モード（既定）"/>
+                    <RadioButton x:Name="HexRadio" Content="hex" GroupName="Enc" ToolTip="16進表示/入力モード"/>
+                </StackPanel>
+
+                <TextBox x:Name="FontSizeBox" Width="60" Margin="6,0,0,0" ToolTip="表示フォントサイズ（数値）" Text="13"/>
+                <Button Content="保存" Margin="6,0,0,0" Click="Save_Click" ToolTip="表示内容をファイルに保存"/>
+                <Button Content="Clear" Margin="6,0,0,0" Click="Clear_Click" ToolTip="表示をクリア"/>
+                <ToggleButton x:Name="ConnectToggle" Content="接続" Margin="6,0,0,0" Checked="ConnectToggle_Checked" Unchecked="ConnectToggle_Unchecked" ToolTip="ポートへの接続/切断"/>
+            </DockPanel>
+
+            <!-- Display area -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" CanContentScroll="False"
+                          ToolTip="受信の表示領域（折り返しなし／横スクロール）">
+                <TextBox x:Name="Display" IsReadOnly="True" FontFamily="Consolas" FontSize="13" TextWrapping="NoWrap"
+                         Background="#111" Foreground="#EEE" BorderThickness="0" AcceptsReturn="True"/>
+            </ScrollViewer>
+
+            <!-- Send line -->
+            <Grid Grid.Row="2" Margin="6" ToolTipService.ShowOnDisabled="True">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text=">" Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="送信行のプロンプト"/>
+                <TextBox Grid.Column="1" x:Name="SendBox" FontFamily="Consolas" KeyDown="SendBox_KeyDown" ToolTip="送信内容（Enterで送信、hexモードは16進）"/>
+                <Button Grid.Column="2" Content="送信" Margin="6,0,0,0" Click="Send_Click" MinWidth="72" ToolTip="送信ボタン"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

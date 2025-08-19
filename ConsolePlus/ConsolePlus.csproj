@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <SupportedOSPlatform>windows</SupportedOSPlatform>
+
+    <!-- 真の単一ファイル配布設定 -->
+    <PublishSingleFile>true</PublishSingleFile> <!-- 単一ファイルでの公開 -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract> <!-- ネイティブライブラリも含める -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract> <!-- すべてのコンテンツを含める -->
+    <SelfContained>true</SelfContained> <!-- 自己完結型アプリケーション -->
+
+    <!-- サイズとファイル数削減のためのオプション -->
+    <DebuggerSupport>false</DebuggerSupport> <!-- デバッガサポートを無効 -->
+    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+    <InvariantGlobalization>true</InvariantGlobalization> <!-- グローバリゼーションを無効化 -->
+    <UseSystemResourceKeys>true</UseSystemResourceKeys> <!-- システムリソースキーを使用 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier> <!-- Windows 64ビット向け -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Link root icon.png into project as a WPF Resource -->
+    <Resource Include="Assets\icon.png">
+      <Link>Assets\icon.png</Link>
+    </Resource>
+  </ItemGroup>
+
+  <!-- 追加の最適化設定 -->
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType> <!-- デバッグ情報を完全に除去 -->
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>
